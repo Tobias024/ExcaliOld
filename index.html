@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ExcaliOld</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="toolbar">
+  <button class="tool active" data-tool="pen">Lapiz</button>
+  <button class="tool" data-tool="line">Linea</button>
+  <button class="tool" data-tool="rect">Rect</button>
+  <button class="tool" data-tool="ellipse">Elipse</button>
+  <button class="tool" data-tool="select">Mover</button>
+  <button class="tool" data-tool="eraser">Borrar</button>
+  <span class="sep"></span>
+  <label>Color <input type="color" id="color" value="#1e1e1e"></label>
+  <label>Grosor <input type="range" id="size" min="1" max="20" value="2"></label>
+  <label>Estilo
+    <select id="style">
+      <option value="sketch" selected>A mano</option>
+      <option value="crisp">Limpio</option>
+    </select>
+  </label>
+  <span class="sep"></span>
+  <button id="undo">Deshacer</button>
+  <button id="redo">Rehacer</button>
+  <button id="reset-view">Centrar</button>
+  <button id="export">Exportar</button>
+  <button id="clear">Limpiar</button>
+</div>
+<canvas id="canvas"></canvas>
+
+<div id="modal" class="hidden" aria-hidden="true">
+  <div class="modal-box">
+    <p>Manteneé apretada la imagen para guardarla en Fotos.</p>
+    <img id="modal-img" alt="Dibujo exportado">
+    <button id="modal-close">Cerrar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #f5f5f5;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+body {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+#toolbar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+#toolbar > * { margin: 3px 6px 3px 0; }
+.sep {
+  width: 1px;
+  height: 20px;
+  background: #ddd;
+  display: inline-block;
+}
+button, select {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 36px;
+  color: #222;
+}
+button:active { background: #eaeaea; }
+button.active {
+  background: #1971c2;
+  color: #fff;
+  border-color: #1971c2;
+}
+label {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 13px;
+  color: #333;
+}
+label input, label select { margin-left: 6px; }
+#canvas {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  display: block;
+  background: #fff;
+  touch-action: none;
+}
+
+#modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 16px;
+}
+#modal.hidden { display: none; }
+.modal-box {
+  background: #fff;
+  border-radius: 6px;
+  padding: 12px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  text-align: center;
+}
+.modal-box p { margin: 4px 0 10px; font-size: 13px; color: #333; }
+.modal-box img {
+  max-width: 100%;
+  max-height: 70vh;
+  border: 1px solid #ddd;
+  display: block;
+  margin: 0 auto 10px;
+}
