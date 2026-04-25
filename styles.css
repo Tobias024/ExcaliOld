@@ -99,3 +99,43 @@ label input, label select { margin-left: 6px; }
   display: block;
   margin: 0 auto 10px;
 }
+
+body.theme-dark {
+  background: #0d1b2a;
+}
+body.theme-dark #toolbar {
+  background: #142b4a;
+  border-bottom: 1px solid #1e3a5f;
+}
+body.theme-dark .sep {
+  background: #1e3a5f;
+}
+body.theme-dark button,
+body.theme-dark select {
+  background: #1e3a5f;
+  border-color: #2a4a73;
+  color: #e6edf5;
+}
+body.theme-dark button:active {
+  background: #264a78;
+}
+body.theme-dark button.active {
+  background: #4a90e2;
+  color: #fff;
+  border-color: #4a90e2;
+}
+body.theme-dark label {
+  color: #cdd9e8;
+}
+body.theme-dark #canvas {
+  background: #0d1b2a;
+}
+body.theme-dark .modal-box {
+  background: #142b4a;
+}
+body.theme-dark .modal-box p {
+  color: #cdd9e8;
+}
+body.theme-dark .modal-box img {
+  border-color: #1e3a5f;
+}

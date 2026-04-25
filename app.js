@@ -12,13 +12,18 @@
   var resetBtn = document.getElementById('reset-view');
   var exportBtn = document.getElementById('export');
   var clearBtn = document.getElementById('clear');
+  var themeBtn = document.getElementById('theme');
   var modal = document.getElementById('modal');
   var modalImg = document.getElementById('modal-img');
   var modalClose = document.getElementById('modal-close');
 
+  var LIGHT_DEFAULT_COLOR = '#1e1e1e';
+  var DARK_DEFAULT_COLOR = '#e6e6e6';
+
   var state = {
     tool: 'pen',
     style: 'sketch',
+    theme: 'light',
     color: colorInput.value,
     size: parseInt(sizeInput.value, 10),
     elements: [],
@@ -464,6 +469,33 @@
     } catch (e) {}
   }
 
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.body.className = theme === 'dark' ? 'theme-dark' : '';
+    try { localStorage.setItem('excaliold.theme', theme); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    var next = state.theme === 'dark' ? 'light' : 'dark';
+    var prevDefault = state.theme === 'dark' ? DARK_DEFAULT_COLOR : LIGHT_DEFAULT_COLOR;
+    var nextDefault = next === 'dark' ? DARK_DEFAULT_COLOR : LIGHT_DEFAULT_COLOR;
+    if (state.color.toLowerCase() === prevDefault) {
+      state.color = nextDefault;
+      colorInput.value = nextDefault;
+    }
+    applyTheme(next);
+  }
+
+  function loadTheme() {
+    var saved = 'light';
+    try { saved = localStorage.getItem('excaliold.theme') || 'light'; } catch (e) {}
+    if (saved === 'dark' && state.color.toLowerCase() === LIGHT_DEFAULT_COLOR) {
+      state.color = DARK_DEFAULT_COLOR;
+      colorInput.value = DARK_DEFAULT_COLOR;
+    }
+    applyTheme(saved);
+  }
+
   function setTool(tool) {
     state.tool = tool;
     state.selected = null;
@@ -590,6 +622,7 @@
   redoBtn.addEventListener('click', redo);
   resetBtn.addEventListener('click', resetView);
   exportBtn.addEventListener('click', exportPNG);
+  themeBtn.addEventListener('click', toggleTheme);
   clearBtn.addEventListener('click', function () {
     if (!state.elements.length) return;
     pushHistory();
@@ -658,6 +691,7 @@
   window.addEventListener('orientationchange', resize);
 
   load();
+  loadTheme();
   for (var i2 = 0; i2 < state.elements.length; i2++) {
     if (!state.elements[i2].seed) state.elements[i2].seed = randSeed();
   }
